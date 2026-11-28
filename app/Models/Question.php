@@ -19,11 +19,4 @@ class Question extends Model
     {
         return $this->hasMany(Vote::class, 'question_id', 'id');
     }
-
-    public function likes(): Attribute
-    {
-        return new Attribute(
-            get: fn (): int => $this->votes()->where('like', true)->count(),
-        );
-    }
 }

@@ -9,6 +9,8 @@
         <x-form :route="route('questions.like', $question)" method="POST">
             <x-icons.like :likes="$question->likes" />
         </x-form>
-        <x-icons.unlike />
+        <x-form :route="route('questions.unlike', $question)" method="POST">
+            <x-icons.unlike :unlikes="$question->unlikes" />
+        </x-form>
     </div>
 </article>

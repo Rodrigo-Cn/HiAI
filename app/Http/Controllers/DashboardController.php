@@ -9,7 +9,10 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
-        $questions = Question::all();
+        $questions = Question::withCount([
+            'votes as likes' => fn ($query) => $query->where('like', true),
+            'votes as unlikes' => fn ($query) => $query->where('unlike', true),
+        ])->get();
 
         return view('dashboard', compact('questions'));
     }

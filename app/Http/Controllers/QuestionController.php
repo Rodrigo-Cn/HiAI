@@ -40,6 +40,15 @@ class QuestionController extends Controller
         return redirect()->route('dashboard');
     }
 
+    public function unlike(Question $question)
+    {
+        $user = user();
+
+        $user->unlike($question);
+
+        return redirect()->route('dashboard');
+    }
+
     public function show(string $id)
     {
         //
