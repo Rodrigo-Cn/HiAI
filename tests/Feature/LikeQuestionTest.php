@@ -4,6 +4,7 @@ use App\Models\Question;
 use App\Models\User;
 
 use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\post;
 
@@ -21,4 +22,17 @@ test('should like in question', function () {
         'like' => 1,
         'unlike' => 0,
     ]);
+});
+
+test('should allow a user to like a question only once', function () {
+    $user = User::factory()->create();
+    $question = Question::factory()->create();
+
+    actingAs($user);
+
+    post(route('questions.like', $question))->assertRedirect();
+    post(route('questions.like', $question))->assertRedirect();
+    post(route('questions.like', $question))->assertRedirect();
+
+    assertDatabaseCount('votes', 1);
 });
