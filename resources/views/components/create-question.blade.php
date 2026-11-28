@@ -1,7 +1,5 @@
 <div class="space-y-4">
-    <form action="{{ route('questions.store') }}" method="POST" class="space-y-4">
-        @csrf
-
+    <x-form :route="route('questions.store')" method="POST">
         <label for="question" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Sua questão</label>
         <textarea
             id="question"
@@ -23,5 +21,5 @@
                 Criar questão
             </x-primary-button>
         </div>
-    </form>
+    </x-form>
 </div>

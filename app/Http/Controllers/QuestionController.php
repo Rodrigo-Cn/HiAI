@@ -33,8 +33,7 @@ class QuestionController extends Controller
 
     public function like(Question $question)
     {
-        /** @var User|null $user */
-        $user = Auth::user();
+        $user = user();
 
         $user->like($question);
 
