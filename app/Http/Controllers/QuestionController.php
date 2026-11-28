@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Question;
-use App\Models\User;
 use App\Rules\ValidateFinishQuestionRule;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class QuestionController extends Controller
 {
