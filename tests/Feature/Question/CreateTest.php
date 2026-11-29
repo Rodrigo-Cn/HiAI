@@ -5,6 +5,7 @@ use App\Models\User;
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;
 use function Pest\Laravel\assertDatabaseCount;
+use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\post;
 
 test('authenticated user can submit a question', function () {
@@ -50,4 +51,29 @@ test('question cannot end without a question mark', function () {
     post(route('questions.store'), [
         'question' => 'What is Laravel',
     ])->assertSessionHasErrors('question');
+});
+
+test('question must have draft set to true', function () {
+    $user = User::factory()->create();
+
+    actingAs($user);
+
+    assertAuthenticatedAs($user);
+
+    $response = post(route('questions.store'), [
+        'question' => str_repeat('*', 50).'?',
+    ]);
+
+    $response->assertRedirect('dashboard');
+    assertDatabaseHas('questions', [
+        'draft' => true,
+    ]);
+});
+
+test('only authenticated user can submit a question', function () {
+    $response = post(route('questions.store'), [
+        'question' => str_repeat('*', 50).'?',
+    ]);
+
+    $response->assertRedirect('login');
 });

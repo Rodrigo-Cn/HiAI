@@ -24,7 +24,10 @@ class QuestionController extends Controller
             'question' => ['required', 'string', 'max:255', 'min:5', new ValidateFinishQuestionRule],
         ]);
 
-        Question::create($validated);
+        Question::create(array_merge($validated, [
+            'draft' => true,
+            'user_id' => user()->id,
+        ]));
 
         return redirect()->route('dashboard');
     }
@@ -43,6 +46,17 @@ class QuestionController extends Controller
         $user = user();
 
         $user->unlike($question);
+
+        return redirect()->route('dashboard');
+    }
+
+    public function publish(Question $question)
+    {
+        $this->authorize('publish', $question);
+
+        $question->update([
+            'draft' => false,
+        ]);
 
         return redirect()->route('dashboard');
     }

@@ -19,6 +19,7 @@ class QuestionFactory extends Factory
     {
         return [
             'question' => fake()->text(45).'?',
+            'draft' => fake()->boolean(),
         ];
     }
 }
