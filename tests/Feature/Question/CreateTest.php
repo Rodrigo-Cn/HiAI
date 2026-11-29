@@ -19,7 +19,7 @@ test('authenticated user can submit a question', function () {
         'question' => str_repeat('*', 50).'?',
     ]);
 
-    $response->assertRedirect('dashboard');
+    $response->assertRedirect(route('questions.index'));
     assertDatabaseCount('questions', 1);
 });
 
@@ -64,7 +64,7 @@ test('question must have draft set to true', function () {
         'question' => str_repeat('*', 50).'?',
     ]);
 
-    $response->assertRedirect('dashboard');
+    $response->assertRedirect(route('questions.index'));
     assertDatabaseHas('questions', [
         'draft' => true,
     ]);

@@ -18,6 +18,7 @@ Route::get('/', function () {
 
 Route::middleware('auth')->group(function () {
     Route::prefix('questions')->name('questions.')->group(function () {
+        Route::get('/', [QuestionController::class, 'index'])->name('index');
         Route::post('/', [QuestionController::class, 'store'])->name('store');
         Route::post('/like/{question}', [QuestionController::class, 'like'])->name('like');
         Route::post('/unlike/{question}', [QuestionController::class, 'unlike'])->name('unlike');

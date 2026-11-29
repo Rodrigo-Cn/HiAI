@@ -4,21 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Question;
 use App\Rules\ValidateFinishQuestionRule;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class QuestionController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        //
+        return view('my-questions', [
+            'questions' => user()->questions()->get(),
+        ]);
     }
 
-    public function create()
-    {
-        //
-    }
-
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'question' => ['required', 'string', 'max:255', 'min:5', new ValidateFinishQuestionRule],
@@ -29,10 +28,10 @@ class QuestionController extends Controller
             'user_id' => user()->id,
         ]));
 
-        return redirect()->route('dashboard');
+        return redirect()->route('questions.index');
     }
 
-    public function like(Question $question)
+    public function like(Question $question): RedirectResponse
     {
         $user = user();
 
@@ -41,7 +40,7 @@ class QuestionController extends Controller
         return redirect()->route('dashboard');
     }
 
-    public function unlike(Question $question)
+    public function unlike(Question $question): RedirectResponse
     {
         $user = user();
 
@@ -50,7 +49,7 @@ class QuestionController extends Controller
         return redirect()->route('dashboard');
     }
 
-    public function publish(Question $question)
+    public function publish(Question $question): RedirectResponse
     {
         $this->authorize('publish', $question);
 
@@ -59,25 +58,5 @@ class QuestionController extends Controller
         ]);
 
         return redirect()->route('dashboard');
-    }
-
-    public function show(string $id)
-    {
-        //
-    }
-
-    public function edit(string $id)
-    {
-        //
-    }
-
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    public function destroy(string $id)
-    {
-        //
     }
 }
