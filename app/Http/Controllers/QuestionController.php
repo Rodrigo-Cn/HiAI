@@ -57,6 +57,15 @@ class QuestionController extends Controller
             'draft' => false,
         ]);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('questions.index');
+    }
+
+    public function destroy(Question $question): RedirectResponse
+    {
+        $this->authorize('destroy', $question);
+
+        $question->delete();
+
+        return redirect()->route('questions.index');
     }
 }

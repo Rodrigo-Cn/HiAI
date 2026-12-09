@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('questions')->name('questions.')->group(function () {
         Route::get('/', [QuestionController::class, 'index'])->name('index');
         Route::post('/', [QuestionController::class, 'store'])->name('store');
+        Route::delete('/{question}', [QuestionController::class, 'destroy'])->name('destroy');
         Route::post('/like/{question}', [QuestionController::class, 'like'])->name('like');
         Route::post('/unlike/{question}', [QuestionController::class, 'unlike'])->name('unlike');
         Route::put('/publish/{question}', [QuestionController::class, 'publish'])->name('publish');

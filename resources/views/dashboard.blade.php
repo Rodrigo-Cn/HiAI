@@ -9,7 +9,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="mt-8 space-y-6">
                 @forelse ($questions as $question)
-                    <x-item-question :question="$question" />
+                    <x-item-question :question="$question" :dashboard=true />
                 @empty
                     <p class="rounded-lg bg-white p-6 text-center text-gray-600 shadow-sm dark:bg-gray-800 dark:text-gray-300">
                         Ainda não há questões cadastradas.
