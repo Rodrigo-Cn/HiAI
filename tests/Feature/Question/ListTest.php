@@ -8,10 +8,10 @@ use function Pest\Laravel\get;
 
 test('list has questions', function () {
     $user = User::factory()->create();
-
+    $questions = Question::factory(10)
+        ->for($user, 'user')
+        ->create();
     actingAs($user);
-
-    $questions = Question::factory(10)->create();
 
     $response = get(route('dashboard'));
 

@@ -16,16 +16,21 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', DashboardController::class)->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
-    Route::post('/questions', [QuestionController::class, 'store'])->name('questions.store');
-    Route::post('/questions/like/{question}', [QuestionController::class, 'like'])->name('questions.like');
-    Route::post('/questions/unlike/{question}', [QuestionController::class, 'unlike'])->name('questions.unlike');
+    Route::prefix('questions')->name('questions.')->group(function () {
+        Route::get('/', [QuestionController::class, 'index'])->name('index');
+        Route::post('/', [QuestionController::class, 'store'])->name('store');
+        Route::delete('/{question}', [QuestionController::class, 'destroy'])->name('destroy');
+        Route::post('/like/{question}', [QuestionController::class, 'like'])->name('like');
+        Route::post('/unlike/{question}', [QuestionController::class, 'unlike'])->name('unlike');
+        Route::put('/publish/{question}', [QuestionController::class, 'publish'])->name('publish');
+    });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/dashboard', DashboardController::class)->middleware(['verified'])->name('dashboard');
 });
 
 require __DIR__.'/auth.php';
