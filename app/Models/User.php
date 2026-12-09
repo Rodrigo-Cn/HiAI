@@ -48,14 +48,23 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    /**
+     * @return HasMany<Question, $this>
+     */
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class, 'user_id', 'id');
+    }
+
+    /** @return HasMany<Vote, $this> */
     public function votes(): HasMany
     {
         return $this->hasMany(Vote::class, 'user_id', 'id');
     }
 
-    public function like(Question $question)
+    public function like(Question $question): Vote
     {
-        $this->votes()->updateOrCreate(
+        return $this->votes()->updateOrCreate(
             ['question_id' => $question->id],
             [
                 'like' => 1,
@@ -64,9 +73,9 @@ class User extends Authenticatable implements MustVerifyEmail
         );
     }
 
-    public function unlike(Question $question)
+    public function unlike(Question $question): Vote
     {
-        $this->votes()->updateOrCreate(
+        return $this->votes()->updateOrCreate(
             ['question_id' => $question->id],
             [
                 'like' => 0,

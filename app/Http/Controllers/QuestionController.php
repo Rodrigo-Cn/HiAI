@@ -4,32 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Models\Question;
 use App\Rules\ValidateFinishQuestionRule;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class QuestionController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        //
+        return view('my-questions', [
+            'questions' => user()->questions()->get(),
+        ]);
     }
 
-    public function create()
-    {
-        //
-    }
-
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'question' => ['required', 'string', 'max:255', 'min:5', new ValidateFinishQuestionRule],
         ]);
 
-        Question::create($validated);
+        Question::create(array_merge($validated, [
+            'draft' => true,
+            'user_id' => user()->id,
+        ]));
 
-        return redirect()->route('dashboard');
+        return redirect()->route('questions.index');
     }
 
-    public function like(Question $question)
+    public function like(Question $question): RedirectResponse
     {
         $user = user();
 
@@ -38,7 +40,7 @@ class QuestionController extends Controller
         return redirect()->route('dashboard');
     }
 
-    public function unlike(Question $question)
+    public function unlike(Question $question): RedirectResponse
     {
         $user = user();
 
@@ -47,23 +49,23 @@ class QuestionController extends Controller
         return redirect()->route('dashboard');
     }
 
-    public function show(string $id)
+    public function publish(Question $question): RedirectResponse
     {
-        //
+        $this->authorize('publish', $question);
+
+        $question->update([
+            'draft' => false,
+        ]);
+
+        return redirect()->route('questions.index');
     }
 
-    public function edit(string $id)
+    public function destroy(Question $question): RedirectResponse
     {
-        //
-    }
+        $this->authorize('destroy', $question);
 
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        $question->delete();
 
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('questions.index');
     }
 }

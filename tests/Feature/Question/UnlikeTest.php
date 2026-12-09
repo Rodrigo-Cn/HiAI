@@ -8,31 +8,36 @@ use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\post;
 
-test('should like in question', function () {
+test('should unlike in question', function () {
     $user = User::factory()->create();
-    $question = Question::factory()->create();
+    $question = Question::factory()
+        ->for($user, 'user')
+        ->create();
     actingAs($user);
 
-    post(route('questions.like', $question))
+    post(route('questions.unlike', $question))
         ->assertRedirect();
 
     assertDatabaseHas('votes', [
         'question_id' => $question->id,
         'user_id' => $user->id,
-        'like' => 1,
-        'unlike' => 0,
+        'like' => 0,
+        'unlike' => 1,
     ]);
 });
 
 test('should allow a user to like a question only once', function () {
     $user = User::factory()->create();
-    $question = Question::factory()->create();
+    $question = Question::factory()
+        ->for($user, 'user')
+        ->create();
+    actingAs($user);
 
     actingAs($user);
 
-    post(route('questions.like', $question))->assertRedirect();
-    post(route('questions.like', $question))->assertRedirect();
-    post(route('questions.like', $question))->assertRedirect();
+    post(route('questions.unlike', $question))->assertRedirect();
+    post(route('questions.unlike', $question))->assertRedirect();
+    post(route('questions.unlike', $question))->assertRedirect();
 
     assertDatabaseCount('votes', 1);
 });
