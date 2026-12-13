@@ -17,6 +17,30 @@ class QuestionController extends Controller
         ]);
     }
 
+    public function edit(Question $question): View
+    {
+        $this->authorize('edit', $question);
+
+        return view('question.edit',
+            compact('question')
+        );
+    }
+
+    public function update(Question $question, Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'question' => ['required', 'string', 'max:255', 'min:5', new ValidateFinishQuestionRule],
+        ]);
+
+        $this->authorize('edit', $question);
+
+        $question->question = $validated['question'];
+
+        $question->save();
+
+        return back();
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([

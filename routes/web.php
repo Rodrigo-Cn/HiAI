@@ -19,6 +19,8 @@ Route::get('/', function () {
 Route::middleware('auth')->group(function () {
     Route::prefix('questions')->name('questions.')->group(function () {
         Route::get('/', [QuestionController::class, 'index'])->name('index');
+        Route::get('/edit/{question}', [QuestionController::class, 'edit'])->name('edit');
+        Route::put('/{question}', [QuestionController::class, 'update'])->name('update');
         Route::post('/', [QuestionController::class, 'store'])->name('store');
         Route::delete('/{question}', [QuestionController::class, 'destroy'])->name('destroy');
         Route::post('/like/{question}', [QuestionController::class, 'like'])->name('like');
