@@ -13,7 +13,10 @@ class QuestionController extends Controller
     public function index(): View
     {
         return view('my-questions', [
-            'questions' => user()->questions()->get(),
+            'questions' => user()
+                ->questions()
+                ->where('draft', true)
+                ->get(),
         ]);
     }
 
@@ -38,7 +41,7 @@ class QuestionController extends Controller
 
         $question->save();
 
-        return back();
+        return redirect()->route('questions.index');
     }
 
     public function store(Request $request): RedirectResponse

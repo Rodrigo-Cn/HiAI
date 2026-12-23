@@ -11,11 +11,18 @@ test('list has questions', function () {
     $userWrong = User::factory()->create();
 
     $questions = Question::factory(10)
+        ->state(['draft' => true])
         ->for($user, 'user')
         ->create();
 
     $questionsWrong = Question::factory(10)
+        ->state(['draft' => true])
         ->for($userWrong, 'user')
+        ->create();
+
+    $publishedQuestion = Question::factory()
+        ->state(['draft' => false])
+        ->for($user, 'user')
         ->create();
 
     actingAs($user);
@@ -31,4 +38,6 @@ test('list has questions', function () {
     foreach ($questionsWrong as $q) {
         $response->assertDontSee($q->question);
     }
+
+    $response->assertDontSee($publishedQuestion->question);
 });

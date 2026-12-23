@@ -15,6 +15,9 @@
                 <x-icons.unlike :unlikes="$question->unlikes" />
             </x-form>
         @else
+            <a href="{{ route('questions.edit', $question) }}" aria-label="Editar pergunta">
+                <x-icons.edit />
+            </a>
             <x-form :route="route('questions.publish', $question)" method="PUT">
                 <x-icons.publish />
             </x-form>
