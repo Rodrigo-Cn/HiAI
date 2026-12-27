@@ -21,3 +21,20 @@ test('list has questions', function () {
         $response->assertSee($q->question);
     }
 });
+
+test('list has paginate questions', function () {
+    $user = User::factory()->create();
+    Question::factory(20)
+        ->for($user, 'user')
+        ->create();
+    actingAs($user);
+
+    $response = get(route('dashboard'));
+
+    $response->assertStatus(200);
+
+    $response->assertViewHas('questions', function ($questions) {
+        return $questions->total() === 20
+            && $questions->hasMorePages();
+    });
+});

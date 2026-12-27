@@ -12,7 +12,10 @@ class DashboardController extends Controller
         $questions = Question::withCount([
             'votes as likes' => fn ($query) => $query->where('like', true),
             'votes as unlikes' => fn ($query) => $query->where('unlike', true),
-        ])->get();
+        ])
+            ->orderBy('likes', 'desc')
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
 
         return view('dashboard', compact('questions'));
     }
