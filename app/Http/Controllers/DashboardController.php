@@ -14,6 +14,7 @@ class DashboardController extends Controller
             'votes as unlikes' => fn ($query) => $query->where('unlike', true),
         ])
             ->orderBy('likes', 'desc')
+            ->orderBy('unlikes', 'asc')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 

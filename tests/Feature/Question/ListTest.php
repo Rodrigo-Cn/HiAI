@@ -22,19 +22,36 @@ test('list has questions', function () {
     }
 });
 
-test('list has paginate questions', function () {
+test('lists questions with most likes first', function () {
     $user = User::factory()->create();
-    Question::factory(20)
-        ->for($user, 'user')
-        ->create();
+    $questions = Question::factory(3)->for($user)->create();
+
+    $questions[0]->votes()->create([
+        'user_id' => $user->id,
+        'like' => true,
+        'unlike' => false,
+    ]);
+
+    $questions[1]->votes()->createMany([
+        [
+            'user_id' => $user->id,
+            'like' => true,
+            'unlike' => false,
+        ],
+        [
+            'user_id' => User::factory()->create()->id,
+            'like' => true,
+            'unlike' => false,
+        ],
+    ]);
+
     actingAs($user);
 
     $response = get(route('dashboard'));
 
-    $response->assertStatus(200);
-
-    $response->assertViewHas('questions', function ($questions) {
-        return $questions->total() === 20
-            && $questions->hasMorePages();
+    $response->assertOk();
+    $response->assertViewHas('questions', function ($page) use ($questions) {
+        return $page->getCollection()->pluck('id')->all()
+            === [$questions[1]->id, $questions[0]->id, $questions[2]->id];
     });
 });
