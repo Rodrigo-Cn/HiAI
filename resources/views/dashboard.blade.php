@@ -15,6 +15,8 @@
                         Ainda não há questões cadastradas.
                     </p>
                 @endforelse
+
+                {{ $questions->links() }}
             </div>
         </div>
     </div>
