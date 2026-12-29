@@ -24,3 +24,20 @@ test('should user archive questions', function () {
 
     expect($archivedQuestion->deleted_at)->not->toBeNull();
 });
+
+test('should user restore questions', function () {
+    $user = User::factory()->create();
+    $question = Question::factory()
+        ->for($user)
+        ->create();
+    $question->delete();
+    actingAs($user);
+
+    $response = put(route('questions.restore', $question));
+
+    $response->assertRedirect(route('questions.index'));
+
+    $restoredQuestion = Question::findOrFail($question->id);
+
+    expect($restoredQuestion->deleted_at)->toBeNull();
+});

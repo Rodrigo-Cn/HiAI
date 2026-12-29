@@ -96,6 +96,15 @@ class QuestionController extends Controller
         return redirect()->route('questions.index');
     }
 
+    public function restore(Question $question): RedirectResponse
+    {
+        $this->authorize('restore', $question);
+
+        $question->restore();
+
+        return redirect()->route('questions.index');
+    }
+
     public function destroy(Question $question): RedirectResponse
     {
         $this->authorize('destroy', $question);
