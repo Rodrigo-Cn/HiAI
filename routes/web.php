@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/like/{question}', [QuestionController::class, 'like'])->name('like');
         Route::post('/unlike/{question}', [QuestionController::class, 'unlike'])->name('unlike');
         Route::put('/publish/{question}', [QuestionController::class, 'publish'])->name('publish');
+        Route::put('/archive/{question}', [QuestionController::class, 'archive'])->name('archive');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

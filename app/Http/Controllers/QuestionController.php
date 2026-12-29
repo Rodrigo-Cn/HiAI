@@ -87,11 +87,20 @@ class QuestionController extends Controller
         return redirect()->route('questions.index');
     }
 
+    public function archive(Question $question): RedirectResponse
+    {
+        $this->authorize('archive', $question);
+
+        $question->delete();
+
+        return redirect()->route('questions.index');
+    }
+
     public function destroy(Question $question): RedirectResponse
     {
         $this->authorize('destroy', $question);
 
-        $question->delete();
+        $question->forceDelete();
 
         return redirect()->route('questions.index');
     }
