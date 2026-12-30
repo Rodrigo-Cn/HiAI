@@ -21,6 +21,9 @@
             <x-form :route="route('questions.publish', $question)" method="PUT">
                 <x-icons.publish />
             </x-form>
+            <x-form :route="route('questions.archive', $question)" method="PUT">
+                <x-icons.archive />
+            </x-form>
             <x-form :route="route('questions.destroy', $question)" method="DELETE">
                 <x-icons.delete />
             </x-form>

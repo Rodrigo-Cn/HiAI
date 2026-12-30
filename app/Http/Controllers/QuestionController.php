@@ -17,6 +17,10 @@ class QuestionController extends Controller
                 ->questions()
                 ->where('draft', true)
                 ->get(),
+            'archivedQuestions' => user()
+                ->questions()
+                ->onlyTrashed()
+                ->get(),
         ]);
     }
 

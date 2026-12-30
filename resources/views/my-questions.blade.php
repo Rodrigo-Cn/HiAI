@@ -24,6 +24,21 @@
                     </p>
                 @endforelse
             </div>
+            <section style="padding-top: 3rem;">
+                @php($archivedQuestions = $archivedQuestions ?? collect())
+                <h3 class="mb-6 text-lg font-semibold text-gray-800 dark:text-gray-200">
+                    Questões arquivadas
+                </h3>
+                <div class="space-y-6">
+                    @forelse ($archivedQuestions as $question)
+                        <x-archived-question :question="$question" />
+                    @empty
+                        <p class="rounded-lg bg-white p-6 text-center text-gray-600 shadow-sm dark:bg-gray-800 dark:text-gray-300">
+                            Ainda não há questões arquivadas.
+                        </p>
+                    @endforelse
+                </div>
+            </section>
         </div>
     </div>
 </x-app-layout>
